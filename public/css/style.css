@@ -1,0 +1,14 @@
+body { font-family: Arial, sans-serif; margin: 10px; padding: 30px; }
+
+.slayt { position: relative; max-width: 1100px; margin: 0 auto; }
+.slayt img { display: block; width: 100%; height: 500px; object-fit: cover; border-radius: 10px; }
+
+.ok {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    padding: 12px 18px; font-size: 24px; color: white;
+    background: rgba(85, 85, 85, 0.507); border: none; border-radius: 5px; cursor: pointer;
+}
+#geri { left: 10px; }
+#ileri { right: 10px; }
+
+#slayt-yazi { max-width: 1000px; margin: 15px auto; line-height: 1.6; }
