@@ -6,11 +6,11 @@ function ornekVerileriYukle() {
 
   const ornekMekanlar = [
     {
-      ad: 'Efes Antik Kenti',
+      ad: '',
       sehir: 'İzmir',
       bolge: 'Ege',
       kategori: 'antik',
-      kisa_aciklama: "Efes Antik Kenti, Celsus Kütüphanesi ve antik tiyatrosuyla dünyanın en iyi korunmuş antik kentlerinden biridir.",
+      kisa_aciklama: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEfes Antik Kenti, Celsus Kütüphanesi ve antik tiyatrosuyla dünyanın en iyi korunmuş antik kentlerinden biridir.",
       detayli_aciklama: "MÖ 6000'lere uzanan tarihiyle Roma döneminin en önemli liman ve ticaret merkezi olan Efes, 2015'te UNESCO Dünya Mirası olarak tescil edilmiştir.",
       giris_ucreti: 'MüzeKart geçerli / 40 EUR (yabancı)',
       ziyaret_saatleri: '08:00 - 19:00',
