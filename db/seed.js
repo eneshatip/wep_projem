@@ -1,6 +1,12 @@
 ﻿const db = require('./database');
 
 function ornekVerileriYukle() {
+  mekanlariYukle();
+  ekFotograflariYukle();
+  rotalariYukle();
+}
+
+function mekanlariYukle() {
   const { sayi } = db.prepare('SELECT COUNT(*) AS sayi FROM mekanlar').get();
   if (sayi > 0) return;
 
@@ -121,6 +127,113 @@ function ornekVerileriYukle() {
 
   topluEkle(ornekMekanlar);
   console.log(`${ornekMekanlar.length} örnek mekan veritabanına yüklendi.`);
+}
+
+// mekanlar.js içindeki güncel ek fotoğraf listesiyle birebir uyumlu (ana fotoğraf hariç)
+function ekFotograflariYukle() {
+  const { sayi } = db.prepare('SELECT COUNT(*) AS sayi FROM mekan_fotograflari').get();
+  if (sayi > 0) return;
+
+  const ekler = {
+    'Efes Antik Kenti': ['fotograflar/efes-antik-kenti-2.webp', 'fotograflar/efesantikkenti1.webp'],
+    'Göbeklitepe': ['fotograflar/gobeklitepe2.webp', 'fotograflar/gobeklitepe1.webp', 'fotograflar/gobeklitepe.webp'],
+    'Pamukkale Travertenleri': ['fotograflar/pamukkale1.webp', 'fotograflar/pamukkale2.webp'],
+    'Kapadokya ve Göreme': ['fotograflar/goreme.webp', 'fotograflar/goreme1.webp'],
+    'Salda Gölü': ['fotograflar/saldagolu1.webp', 'fotograflar/saldagolu2.webp'],
+    'Sümela Manastırı': ['fotograflar/sumelamanastiri2.webp', 'fotograflar/sumelamanastiri1.webp', 'fotograflar/sumela-manastiri.webp'],
+    'Anadolu Medeniyetleri Müzesi': ['fotograflar/anadolumedeniyet1.webp', 'fotograflar/anadolu-medeniyetleri.webp'],
+    'Topkapı Sarayı Müzesi': ['fotograflar/topkapi-sarayi-muzesi.webp', 'fotograflar/topkapisarayi2.webp'],
+  };
+
+  const mekanHaritasi = {};
+  for (const satir of db.prepare('SELECT id, ad FROM mekanlar').all()) {
+    mekanHaritasi[satir.ad] = satir.id;
+  }
+
+  const ekleStmt = db.prepare(
+    'INSERT INTO mekan_fotograflari (mekan_id, resim_yolu, sira) VALUES (?, ?, ?)'
+  );
+
+  const topluEkle = db.transaction(() => {
+    for (const [mekanAdi, yollar] of Object.entries(ekler)) {
+      const mekanId = mekanHaritasi[mekanAdi];
+      if (!mekanId) continue;
+      yollar.forEach((yol, index) => ekleStmt.run(mekanId, yol, index + 1));
+    }
+  });
+
+  topluEkle();
+  console.log('Ek mekan fotoğrafları veritabanına yüklendi.');
+}
+
+function rotalariYukle() {
+  const { sayi } = db.prepare('SELECT COUNT(*) AS sayi FROM rotalar').get();
+  if (sayi > 0) return;
+
+  const mekanHaritasi = {};
+  for (const satir of db.prepare('SELECT id, ad FROM mekanlar').all()) {
+    mekanHaritasi[satir.ad] = satir.id;
+  }
+
+  const ornekRotalar = [
+    {
+      ad: 'Ege ve Göller Yöresi Turu',
+      bolge: 'Ege - Akdeniz',
+      sure_gun: 3,
+      aciklama: 'Antik tarih, termal travertenler ve turkuaz krater gölünü birleştiren 3 günlük batı rotası.',
+      duraklar: [
+        { mekan: 'Efes Antik Kenti', gun_no: 1, sira: 1, notlar: 'Sabah erken saatte Celsus Kütüphanesi ve Antik Tiyatro gezisi.' },
+        { mekan: 'Pamukkale Travertenleri', gun_no: 2, sira: 1, notlar: 'Traverten yürüyüşü ve gün batımında Hierapolis.' },
+        { mekan: 'Salda Gölü', gun_no: 3, sira: 1, notlar: 'Beyaz kumsallar ve göl çevresi dinlenme.' },
+      ],
+    },
+    {
+      ad: 'İç Anadolu Kültür ve Doğa Rotası',
+      bolge: 'İç Anadolu',
+      sure_gun: 3,
+      aciklama: 'Anadolu uygarlıklarının kronolojisinden Kapadokya vadilerine uzanan kültür rotası.',
+      duraklar: [
+        { mekan: 'Anadolu Medeniyetleri Müzesi', gun_no: 1, sira: 1, notlar: 'Hitit ve Frig eserlerini kronolojik olarak gezin.' },
+        { mekan: 'Kapadokya ve Göreme', gun_no: 2, sira: 1, notlar: 'Gün doğumunda balon manzarası ve Göreme Açık Hava Müzesi.' },
+      ],
+    },
+    {
+      ad: 'UNESCO Dünya Mirası Keşif Rotası',
+      bolge: 'Türkiye Geneli',
+      sure_gun: 5,
+      aciklama: "Türkiye'nin UNESCO Dünya Mirası listesindeki en ikonik duraklarını kapsayan özel rota.",
+      duraklar: [
+        { mekan: 'Topkapı Sarayı Müzesi', gun_no: 1, sira: 1, notlar: 'Harem ve Hazine dairesi (Salı günleri kapalı olduğuna dikkat).' },
+        { mekan: 'Efes Antik Kenti', gun_no: 2, sira: 1, notlar: 'Artemis Tapınağı ve antik liman kalıntıları.' },
+        { mekan: 'Kapadokya ve Göreme', gun_no: 3, sira: 1, notlar: 'Vadiler ve yeraltı şehirleri.' },
+        { mekan: 'Göbeklitepe', gun_no: 5, sira: 1, notlar: 'Neolitik döneme ait T biçimli dikilitaşlar.' },
+      ],
+    },
+  ];
+
+  const rotaEkle = db.prepare(
+    'INSERT INTO rotalar (ad, bolge, sure_gun, aciklama) VALUES (?, ?, ?, ?)'
+  );
+  const durakEkle = db.prepare(
+    'INSERT INTO rota_duraklari (rota_id, mekan_id, gun_no, sira, notlar) VALUES (?, ?, ?, ?, ?)'
+  );
+
+  const topluEkle = db.transaction(() => {
+    for (const rota of ornekRotalar) {
+      const sonuc = rotaEkle.run(rota.ad, rota.bolge, rota.sure_gun, rota.aciklama);
+      const rotaId = sonuc.lastInsertRowid;
+
+      for (const durak of rota.duraklar) {
+        const mekanId = mekanHaritasi[durak.mekan];
+        if (mekanId) {
+          durakEkle.run(rotaId, mekanId, durak.gun_no, durak.sira, durak.notlar);
+        }
+      }
+    }
+  });
+
+  topluEkle();
+  console.log(`${ornekRotalar.length} örnek gezi rotası veritabanına yüklendi.`);
 }
 
 module.exports = ornekVerileriYukle;
