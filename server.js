@@ -9,7 +9,7 @@ const PORT = 3000;
 ornekVerileriYukle();
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 
 app.use('/api/mekanlar', mekanlarRouter);
 
