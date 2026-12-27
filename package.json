@@ -1,7 +1,7 @@
 {
   "name": "wep-proje",
   "version": "1.0.0",
-  "description": "",
+  "description": "Bu proje iki sunucu kullanır:",
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -12,10 +12,19 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "better-sqlite3": "^13.2.0",
     "express": "^5.3.0",
-    "sqlite3": "^6.0.1"
+    "http-proxy-middleware": "^3.0.11"
   },
   "allowScripts": {
     "sqlite3@6.0.1": true
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eneshatip/wep_projem.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eneshatip/wep_projem/issues"
+  },
+  "homepage": "https://github.com/eneshatip/wep_projem#readme"
 }
