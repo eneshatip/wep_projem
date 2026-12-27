@@ -1,6 +1,11 @@
 const resim = document.getElementById('slayt-resim');
 const link = document.getElementById('slayt-link');
 const yazi = document.getElementById('slayt-yazi');
+const baslik = document.getElementById('slayt-baslik');
+const kart = document.getElementById('slayt-kart');
+
+// Bilgisayarında "animasyonları azalt" ayarı açık olanlara hareket gösterme
+const hareketAzalt = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const kategoriLinkleri = {
   antik: 'antik-kentler.html',
@@ -13,6 +18,16 @@ let sira = 0;
 let zamanlayici;
 let otomatik = true;
 
+// Fotoğraf slaytı büyütülmeden doldurabiliyorsa tam kaplar, küçükse gerçek boyutunda kalır
+function resmiSigdir() {
+  const yeterli = resim.naturalWidth >= resim.offsetWidth && resim.naturalHeight >= resim.offsetHeight;
+  resim.classList.toggle('dolu', yeterli);
+  link.style.setProperty('--slayt-resmi', `url("${resim.src}")`);
+}
+
+resim.addEventListener('load', resmiSigdir);
+window.addEventListener('resize', resmiSigdir);
+
 function goster(yeniSira) {
   if (slaytlar.length === 0) return;
 
@@ -21,7 +36,17 @@ function goster(yeniSira) {
   resim.src = slaytlar[sira].resim;
   resim.alt = slaytlar[sira].baslik;
   link.href = slaytlar[sira].link;
+  baslik.textContent = slaytlar[sira].baslik;
   yazi.textContent = slaytlar[sira].yazi;
+
+  // Her geçişte resim yumuşakça belirir, yazı kartı aşağıdan gelir
+  if (!hareketAzalt) {
+    resim.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 700, easing: 'ease-out' });
+    kart.animate(
+      [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 600, easing: 'ease-out' }
+    );
+  }
 
   clearTimeout(zamanlayici);
   if (otomatik) {

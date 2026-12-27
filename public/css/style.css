@@ -8,7 +8,15 @@ body {
 }
 
 .slayt { position: relative; max-width: 1000px; margin: 0 auto; }
-.slayt img { display: block; width: 100%; height: clamp(180px, calc(100vh - 280px), 500px); object-fit: cover; border-radius: 10px; box-shadow: 0 8px 24px rgba(31, 78, 95, 0.3); }
+.slayt a { display: block; position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 8px 24px rgba(31, 78, 95, 0.3); }
+/* Küçük fotoğrafların kenarındaki boşluğu aynı fotoğrafın bulanık hâli doldurur */
+.slayt a::before {
+    content: ""; position: absolute; inset: -30px;
+    background: var(--slayt-resmi) center / cover; filter: blur(18px) brightness(0.75);
+}
+/* scale-down: fotoğraf gerçek boyutundan fazla büyütülmez, böylece bulanıklaşmaz */
+.slayt img { display: block; position: relative; width: 100%; height: clamp(180px, calc(100vh - 340px), 500px); object-fit: scale-down; }
+.slayt img.dolu { object-fit: cover; }
 
 .ok {
     position: absolute; top: 50%; transform: translateY(-50%);
@@ -18,11 +26,22 @@ body {
 #geri { left: 10px; }
 #ileri { right: 10px; }
 
-#slayt-yazi { max-width: 1000px; margin: 15px auto; line-height: 1.6; }
+#slayt-kart {
+    max-width: 1000px; margin: 16px auto 0; padding: 14px 24px; box-sizing: border-box;
+    font-family: Poppins, Arial, sans-serif;
+    background: rgba(255, 255, 255, 0.8); border-left: 5px solid #28637a; border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(31, 78, 95, 0.15);
+}
+#slayt-baslik { margin: 0 0 4px; font-size: 20px; font-weight: 600; color: #1f4e5f; }
+#slayt-yazi { margin: 0; font-size: 15px; line-height: 1.6; }
 
 
 @media (max-width: 600px) {
-    .slayt img { height: clamp(180px, calc(100vh - 480px), 500px); }
+    .slayt { margin: 0 -22px; }
+    .slayt img { height: clamp(180px, calc(100vh - 500px), 500px); }
+    #slayt-kart { margin: 12px -22px 0; padding: 10px 14px; }
+    #slayt-baslik { font-size: 17px; }
+    #slayt-yazi { font-size: 13.5px; line-height: 1.5; }
 }
 
 
@@ -135,3 +154,84 @@ html { scroll-behavior: smooth; }
 .kaynaklar { padding-left: 24px; }
 .kaynaklar li { margin-bottom: 12px; }
 .kart p a, .kaynaklar a { color: #28637a; overflow-wrap: anywhere; }
+
+/* Gezi rotaları */
+.tur { scroll-margin-top: 84px; }
+.tur:last-child { min-height: calc(100vh - 196px); }
+.tur-ozet { margin-top: 0; }
+.duraklar { margin: 0; padding: 0; list-style: none; counter-reset: durak; }
+.duraklar li {
+    position: relative; display: flex; gap: 16px; align-items: flex-start;
+    padding: 0 0 20px 48px; counter-increment: durak;
+}
+/* Durak numarası ve durakları birleştiren çizgi */
+.duraklar li::before {
+    content: counter(durak); position: absolute; left: 0; top: 0; z-index: 1;
+    width: 30px; height: 30px; line-height: 30px; text-align: center;
+    color: white; font-weight: bold; background: #28637a; border-radius: 50%;
+}
+.duraklar li:not(:last-child)::after {
+    content: ""; position: absolute; left: 14px; top: 30px; bottom: 0; width: 2px; background: rgba(40, 99, 122, 0.35);
+}
+.duraklar h3 { margin: 0; color: #1f4e5f; }
+.duraklar small { font-size: 14px; font-weight: normal; color: #4f666e; }
+.duraklar p { margin: 2px 0 0; }
+.duraklar a { color: #28637a; font-weight: bold; }
+.duraklar img { order: 1; width: 170px; height: 105px; margin-left: auto; flex-shrink: 0; object-fit: cover; border-radius: 10px; }
+
+@media (max-width: 600px) {
+    .duraklar li { flex-direction: column; gap: 8px; }
+    .duraklar img { order: 0; width: 100%; height: 140px; margin: 0; }
+}
+
+/* UNESCO sayfası */
+.unesco { max-width: 1000px; }
+.unesco small, .not { font-size: 14px; color: #4f666e; }
+.sayilar { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; }
+.sayilar div { padding: 14px; text-align: center; color: white; background: #28637a; border-radius: 10px; }
+.sayilar strong { display: block; font-size: 30px; line-height: 1.2; }
+
+#unesco-mekanlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+#unesco-mekanlar a {
+    overflow: hidden; padding-bottom: 12px; text-align: center; color: #1f4e5f; text-decoration: none;
+    background: white; border-radius: 10px; box-shadow: 0 4px 14px rgba(31, 78, 95, 0.2); transition: transform 0.2s;
+}
+#unesco-mekanlar a:hover, #unesco-mekanlar a:focus { transform: translateY(-4px); }
+#unesco-mekanlar img { display: block; width: 100%; height: 120px; margin-bottom: 10px; object-fit: cover; }
+#unesco-mekanlar strong, #unesco-mekanlar small { display: block; padding: 0 8px; line-height: 1.4; }
+
+/* Zaman çizelgesi */
+.yillar, .yillar ul { margin: 0; padding: 0; list-style: none; }
+.yillar > li { display: flex; gap: 20px; }
+.yillar > li > strong { width: 44px; flex-shrink: 0; color: #28637a; }
+.yillar ul { position: relative; flex: 1; padding: 0 0 16px 22px; border-left: 2px solid rgba(40, 99, 122, 0.35); }
+.yillar ul::before {
+    content: ""; position: absolute; left: -8px; top: 6px;
+    width: 14px; height: 14px; background: #28637a; border-radius: 50%;
+}
+.karma { padding: 2px 8px; font-size: 12px; color: #5a3a10; background: #f5d3a3; border-radius: 10px; }
+
+/* Hareketler */
+.ok, #mekan-listesi a, .uye, .duraklar img, .sayilar div { transition: 0.25s; }
+.ok:hover { background: #28637a; }
+#mekan-listesi a:hover, #mekan-listesi a:focus { padding-left: 26px; }
+.uye:hover, .sayilar div:hover { transform: translateY(-5px); box-shadow: 0 8px 18px rgba(31, 78, 95, 0.25); }
+.duraklar img:hover { transform: scale(1.06); }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Sayfa açılırken yumuşakça belirir */
+    main { animation: belir 0.6s ease-out; }
+
+    /* Aşağı indikçe bölümler kayarak gelir (desteklemeyen tarayıcıda hareketsiz görünür) */
+    @supports (animation-timeline: view()) {
+        .resimler, .mekan > div:last-child, .tur > h2, .duraklar li, .uye, #unesco-mekanlar a, .yillar > li {
+            animation: kayarak-gel linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry min(100%, 220px);
+        }
+        .resimler { --yon: -50px; }
+        .mekan:nth-child(odd) .resimler { --yon: 50px; }
+    }
+}
+@keyframes belir { from { opacity: 0; } }
+@keyframes kayarak-gel { from { opacity: 0; translate: var(--yon, 0) 40px; } }

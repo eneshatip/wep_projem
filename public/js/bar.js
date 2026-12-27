@@ -19,6 +19,7 @@ document.body.insertAdjacentHTML('afterbegin', `
     <a href="hakkimizda.html">Hakkımızda</a>
     <a href="iletisim.html">İletişim</a>
     <a href="gezi-rotalari.html">Gezi Rotaları</a>
+    <a href="unesco.html">UNESCO</a>
     <a href="kaynakca.html">Kaynakça</a>
   </nav>
 `);

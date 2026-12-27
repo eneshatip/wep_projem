@@ -14,7 +14,7 @@ function ornekVerileriYukle() {
       detayli_aciklama: "Efes, Anadolu'nun batı kıyısında, bugünkü İzmir ilinin Selçuk ilçesinin üç kilometre güneybatısında yer alan antik bir Luvi şehriydi. Şehir Anadolu'da Yunan sömürgeciliğinin başlamasıyla birlikte İyonya ve daha sonra Roma dönemlerinde de önemini korumuştur. Kuruluşu Cilalı Taş Devri'ne yani MÖ 6000 yıllarına dayanır. MÖ 10. yüzyılda eski Arzava başkentinin yerine Attik ve İyonyalı Yunan kolonistleri tarafından inşa edilmiştir. 1994'te UNESCO tarafından Dünya Mirası Geçici Listesi'ne dâhil edilen Efes 2015'te ise Dünya Mirası olarak tescil edildi. Şehir antik Dünyanın Yedi Harikası'ndan biri olan şehrin yakınındaki Artemis Tapınağı (MÖ 550 civarında tamamlandı) ile ünlüdür. Diğer birçok anıtsal yapı arasında Celsus Kütüphanesi ve 25.000 seyirci alabilen II. Claudius zamanında başlanıp, Trajan (MS 98-117) döneminde tamamlanan antik tiyatro da vardır. Efes, Vahiy Kitabı'nda adı geçen Asya'nın yedi kilisesinden biriydi.",
       giris_ucreti: 'MüzeKart geçerli / 40 EUR (yabancı)',
       ziyaret_saatleri: '08:00 - 19:00',
-      resim_yolu: 'fotograflar/efes-antik-kenti-gezilecek-yerler-1-2.webp',
+      resim_yolu: 'fotograflar/efes-slayt.webp',
       unesco_mu: 1,
     },
     {
@@ -26,7 +26,7 @@ function ornekVerileriYukle() {
       detayli_aciklama: `Göbeklitepe veya Göbekli Tepe, Türkiye'nin Güneydoğu Anadolu Bölgesi'ndeki Şanlıurfa ilinin 18 km kuzeydoğusunda, Haliliye ilçesine bağlı Örencik köyü yakınlarında yer alan Neolitik bir arkeolojik sit alanıdır. MÖ 9600-9500 civarına tarihlenen Göbeklitepe, dünyanın şu ana kadar bilinen en eski tarihî yapısıdır. Bazı popüler kaynaklarda "tarihin sıfır noktası" nitelendirmesiyle de anılmaktadır. Yapıt, dünyanın bilinen en eski megalitleri olan taş sütunlarla, bir dizi büyük dairesel yapıdan oluşmaktadır. Bu dikilitaşların çoğu üzerinde insan, eller ve kollar, çeşitli hayvan ve soyut semboller, kabartılarak veya oyularak betimlenmiştir. Bölgede yapılan kazılarda çıkartılan bazı heykel ve taşlar, günümüzde Şanlıurfa Arkeoloji Müzesi'nde sergilenmektedir. Söz konusu motifler, yer yer bir süsleme olmayacak kadar yoğun olarak kullanılmıştır. Bu kompozisyonun bir öykü, bir anlatım veya bir mesaj ifade ettiği düşünülmektedir. Bütün bunlar ve kazılarda ortaya çıkarılan anıtsal mimari, Göbeklitepe'yi eşsiz ve özel bir yapı kılmaktadır. Bu bağlamda, UNESCO tarafından 2011 yılında Dünya Mirası geçici listesine alındı ve 2018'de kalıcı listeye girdi.`,
       giris_ucreti: 'MüzeKart geçerli / 20 EUR (yabancı)',
       ziyaret_saatleri: '08:30 - 19:00',
-      resim_yolu: 'fotograflar/gobeklitepe.webp',
+      resim_yolu: 'fotograflar/gobekli-slayt.webp',
       unesco_mu: 1,
     },
     {
@@ -62,7 +62,7 @@ function ornekVerileriYukle() {
       detayli_aciklama: `Salda Gölü, Burdur'un Yeşilova ilçesinde, ilçe merkezine 4 km uzaklıkta, ormanla kaplı tepeler, kayalık araziler ve küçük alüvyal ovalarla çevrili hafif tuzlu karstik bir göldür. Göller Yöresi içinde, dışa akışı olmayan kapalı havzalı yapıdadır. Yüzölçümü yaklaşık 44 kilometrekaredir. 184 metreye varan derinliği ile Türkiye'nin en derin 4. gölüdür. Gölde oluşan hidromanyezit minerali "biyolojik mineralizasyon"un en güzel ve güncel örneklerinden biridir. Suyunun temizliği ve turkuaz rengiyle oluşan güzel manzaranın yanı sıra, güneybatı ve güneydoğu kıyılarında yer alan küçük kumsallar alanın rekreaktif amaçlı kullanımına olanak sağlamaktadır. Salda Gölü Burdur kent merkezinin yaklaşık 60 km batısında yer alır. Türkiye'nin en derin, en temiz, en berrak özelliklere sahip gölü olarak tanınıyor. Deniz seviyesinden yüksekliği 1140 m'dir. Göl suyunun terkibinde magnezyum, soda ve kil bulunması bazı cilt hastalıklarının tedavisinde yararlı sonuçlara sebep oluyor. Uzmanların yaptığı araştırmalara göre göl suyu sivilcelere iyi geliyor. Gölün arka kısmında kalan orman örtüsü keklik, tavşan, tilki, yaban domuzu, göl ise yaban ördeklerine ev sahipliği yapıyor. Göl içindeki suların çekilmesiyle görülmeye başlayan yedi beyaz ada bulunmaktadır.`,
       giris_ucreti: 'Ücretsiz',
       ziyaret_saatleri: '24 saat açık',
-      resim_yolu: 'fotograflar/saldagolu.webp',
+      resim_yolu: 'fotograflar/salda-slayt.webp',
       unesco_mu: 0,
     },
     {
@@ -74,7 +74,7 @@ function ornekVerileriYukle() {
       detayli_aciklama: `Sümela Manastırı, Trabzon'un Maçka ilçesindeki Altındere Vadisi Millî Parkı sınırları içerisinde Meryem Ana Deresi'nin batı yamaçlarında yer alan, Kara tepesinin üzerinde ve deniz seviyesinden 1.150 m yükseklikte konumlanmış Rum Ortodoks manastır ve kilise kompleksidir. MS 386 yılında inşa edilen yapı, 1923'te Türkiye ile Yunanistan mübadelesinden dolayı bir süre boş kalmış ve bugün müzeye çevirilmiştir. Kilisenin MS 365-395 tarihleri arasında inşa edildiği sanılmaktadır. Anadolu'da sıkça rastlanılan Kapadokya kiliseleri tarzında yapılmıştır; hatta Trabzon'da Maşatlık mevkiinde benzeri bir mağara kilisesi daha vardır. Kilisenin ilk kuruluşu ile manastır haline dönüşümü arasındaki bin yıllık dönem hakkında fazla bir şey bilinmemektedir. Kilisenin içi fresklerle kaplıdır: Kilise içinde Meryem figürleri Gürcülerin kullandıkları Gürcü Madonna şeklinde resmedilmiştir. Asıl kilisenin apsis kısmında, güney duvarında yukarıda Meryem'in doğuşu ve mabede sunuluşu, tebliğ, İsa'nın doğuşu, mabede sunuluşu ve hayatı, altta İncilden resimler. Güney kapısında Meryem'in ölümü ve havariler. Kilisenin doğuya bakan yukarı kısmında 2. sırada tekvin, Ademin yaratılışı, Havva'nın yaratılışı, Tanrı'ın tembihi, İsyan (Adem ile Havva'nın yasak meyveyi yemeleri), Cennetten kovulma. 3. sırada: Dirilme, Thomas'ın şüphesi, Kabirde bir melek, Nikaia (İznik) konsili. Apsis kısmının dışında, yukarıda Mikâil, Cebrail bulunmaktadır.`,
       giris_ucreti: 'MüzeKart geçerli / 20 EUR (yabancı)',
       ziyaret_saatleri: '08:00 - 19:00',
-      resim_yolu: 'fotograflar/sumela-manastiri.webp',
+      resim_yolu: 'fotograflar/sumela-slayt.webp',
       unesco_mu: 0,
     },
     {
@@ -86,7 +86,7 @@ function ornekVerileriYukle() {
       detayli_aciklama: `Anadolu Medeniyetleri Müzesi, Ankara'nın Altındağ ilçesinde bulunan bir tarih ve arkeoloji müzesidir. Müzede, Anadolu'da yaşamış uygarlıklara ait arkeolojik eserler kronolojik olarak sergilenmektedir. Müze binaları, Mahmud Paşa Bedesteni ve Kurşunlu Han adlı tarihî ve mimari öneme sahip iki yapıdır. Bu binalar, Mustafa Kemal Atatürk'ün isteği ve vizyonu doğrultusunda Millî Eğitim Bakanlığı tarafından satın alınıp restore edilerek müze hâline getirilmiş, çeşitli dönemlerde restorasyonları ve düzenlemeleri yapılmıştır. Bir "Hitit Müzesi" olması niyetiyle kurulan müze, zamanla Hitit Uygarlığı dışındaki diğer Anadolu uygarlıklarına ait eserlere de ev sahipliği yapmaya başlamış ve zengin bir koleksiyon oluşmuştur. Müzede sergilenen eserler, bir “hafıza deposu” niteliği taşıyan koleksiyonun yüzde 5'inden daha azını oluşturmaktadır. `,
       giris_ucreti: 'MüzeKart geçerli / 12 EUR (yabancı)',
       ziyaret_saatleri: '08:30 - 17:30',
-      resim_yolu: 'fotograflar/anadolu-medeniyetleri-muzesi.webp',
+      resim_yolu: 'fotograflar/anadolu-slayt.webp',
       unesco_mu: 0,
     },
     {
@@ -98,7 +98,7 @@ function ornekVerileriYukle() {
       detayli_aciklama: `Topkapı Sarayı, İstanbul Sarayburnu'nda, Osmanlı İmparatorluğu'nun 600 yıllık tarihinin 400 yılı boyunca, devletin idare merkezi olarak kullanılan ve Osmanlı padişahlarının yaşadığı saraydır. Başlangıçta Sarây-ı Cedîd (Yeni Saray) olarak anılan saray, bugünkü adını 19. yüzyıldaki yangında yok olan Top Kapısı Sahilsarayı'ndan almıştır. Bir zamanlar içinde 4.000'e yakın insan yaşamıştır. Topkapı Sarayı'nın ilk defa, adeta bir müze gibi ziyarete açılması Abdülmecid dönemine rastlamıştır. O dönemin İngiliz elçisine Topkapı Sarayı Hazinesi'ndeki eşyalar gösterilmiştir. Bundan sonra Topkapı Sarayı Hazinesi'ndeki eski eserleri yabancılara göstermek gelenek haline gelir ve Abdülaziz zamanında, ampir üslupta camekanlı vitrinler yaptırılır, hazinedeki eski eserler bu vitrinler içinde yabancılara gösterilmeye başlanır. Mustafa Kemal Atatürk'ün emriyle 3 Nisan 1924 tarihinde halkın ziyaretine açılmak üzere İstanbul Âsâr-ı Atika Müzeleri Müdürlüğü'ne bağlanan Topkapı Sarayı önce Hazine Kethüdalığı, sonra Hazine Müdüriyeti adıyla hizmet vermeye başlamıştır. Bugün ise Topkapı Sarayı Müzesi Müdürlüğü adıyla hizmet vermeye devam etmektedir. Günümüzde büyük turist kitlelerini kendine çeken saray 1985 yılında UNESCO Dünya Mirasları Listesi'ne giren İstanbul Tarihî yarımada içerisindeki tarihî eserlerin en başında gelmektedir. Günümüzde müze olarak hizmet vermektedir.`,
       giris_ucreti: '1.500 TL (Harem dahil)',
       ziyaret_saatleri: '09:00 - 18:00 (Salı kapalı)',
-      resim_yolu: 'fotograflar/topkapi-sarayi-muzesi.webp',
+      resim_yolu: 'fotograflar/topkapisarayi1.webp',
       unesco_mu: 1,
     },
   ];
