@@ -21,6 +21,9 @@ document.body.insertAdjacentHTML('afterbegin', `
     <a href="gezi-rotalari.html">Gezi Rotaları</a>
     <a href="unesco.html">UNESCO</a>
     <a href="kaynakca.html">Kaynakça</a>
+    <a href="mekan-ekle.html">Mekan Ekle</a>
+    <a href="mekan-ekle.html">Mekan Ekle</a>
+    <a href="mekan-detay.html">Mekan Detayı</a>
   </nav>
 `);
 

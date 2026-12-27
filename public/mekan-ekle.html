@@ -5,10 +5,183 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Gezentiler | Mekan Ekle</title>
         <link rel="stylesheet" href="css/style.css">
+        <!-- style.css'e dokunmadan sadece bu sayfanın form düzenini verir -->
+        <style>
+            .mekan-formu {
+                display: grid;
+                gap: 14px;
+                margin-top: 16px;
+            }
+            .form-satir {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 14px;
+            }
+            .alan {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+            .alan label {
+                font-weight: 600;
+                font-size: 0.95rem;
+            }
+            .alan input,
+            .alan select,
+            .alan textarea {
+                padding: 10px 12px;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                font: inherit;
+                background: #fff;
+            }
+            .alan textarea {
+                resize: vertical;
+                min-height: 90px;
+            }
+            .onay-kutusu {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-weight: 600;
+            }
+            .gonder-dugme {
+                padding: 12px 20px;
+                border: none;
+                border-radius: 8px;
+                background: #1f2937;
+                color: #fff;
+                font: inherit;
+                font-weight: 600;
+                cursor: pointer;
+                justify-self: start;
+            }
+            .gonder-dugme:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+            .durum-mesaji {
+                padding: 12px 14px;
+                border-radius: 8px;
+                margin-top: 12px;
+                font-weight: 500;
+            }
+            .durum-mesaji.basarili {
+                background: #dcfce7;
+                color: #166534;
+            }
+            .durum-mesaji.hata {
+                background: #fee2e2;
+                color: #991b1b;
+            }
+            .durum-mesaji a {
+                color: inherit;
+                font-weight: 700;
+                margin-left: 8px;
+            }
+        </style>
     </head>
     <body>
         <script src="js/bar.js"></script>
 
-        boss
+        <main class="icerik">
+            <section class="kart">
+                <h1>Yeni Mekan Ekle</h1>
+                <p>Veritabanına yeni bir tarihi veya doğal mekan eklemek için aşağıdaki formu doldurun.</p>
+
+                <form id="mekan-formu" class="mekan-formu">
+                    <div class="form-satir">
+                        <div class="alan">
+                            <label for="ad">Mekan Adı *</label>
+                            <input id="ad" name="ad" type="text" placeholder="Örn: Nemrut Dağı" required>
+                        </div>
+                        <div class="alan">
+                            <label for="sehir">Şehir *</label>
+                            <input id="sehir" name="sehir" type="text" placeholder="Örn: Adıyaman" required>
+                        </div>
+                    </div>
+
+                    <div class="form-satir">
+                        <div class="alan">
+                            <label for="bolge">Bölge</label>
+                            <select id="bolge" name="bolge">
+                                <option value="">Bölge seçin...</option>
+                                <option value="Akdeniz">Akdeniz</option>
+                                <option value="Doğu Anadolu">Doğu Anadolu</option>
+                                <option value="Ege">Ege</option>
+                                <option value="Güneydoğu Anadolu">Güneydoğu Anadolu</option>
+                                <option value="İç Anadolu">İç Anadolu</option>
+                                <option value="Karadeniz">Karadeniz</option>
+                                <option value="Marmara">Marmara</option>
+                            </select>
+                        </div>
+                        <div class="alan">
+                            <label for="kategori">Kategori *</label>
+                            <!-- value değerleri backend'deki GECERLI_KATEGORILER ile birebir aynı -->
+                            <select id="kategori" name="kategori" required>
+                                <option value="">Kategori seçin...</option>
+                                <option value="antik">Antik Kentler</option>
+                                <option value="doga">Doğal Güzellikler</option>
+                                <option value="muze">Müzeler</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="alan">
+                        <label for="kisa_aciklama">Kısa Açıklama (Ana Sayfa Slaytı)</label>
+                        <textarea id="kisa_aciklama" name="kisa_aciklama" placeholder="Mekan hakkında kısa özet..."></textarea>
+                    </div>
+
+                    <div class="alan">
+                        <label for="detayli_aciklama">Detaylı Açıklama (Kategori Sayfası)</label>
+                        <textarea id="detayli_aciklama" name="detayli_aciklama" placeholder="Tarihçe ve gezi detayları..."></textarea>
+                    </div>
+
+                    <div class="form-satir">
+                        <div class="alan">
+                            <label for="giris_ucreti">Giriş Ücreti</label>
+                            <input id="giris_ucreti" name="giris_ucreti" type="text" placeholder="Örn: MüzeKart geçerli">
+                        </div>
+                        <div class="alan">
+                            <label for="ziyaret_saatleri">Ziyaret Saatleri</label>
+                            <input id="ziyaret_saatleri" name="ziyaret_saatleri" type="text" placeholder="Örn: 08:00 - 19:00">
+                        </div>
+                    </div>
+
+                    <div class="form-satir">
+                        <div class="alan">
+                            <label for="resim_yolu">Ana Fotoğraf Yolu</label>
+                            <input id="resim_yolu" name="resim_yolu" type="text" list="hazir-fotolar" placeholder="fotograflar/efes-slayt.webp veya https://...">
+                            <!-- Sunumda hızlı test için mevcut fotoğraflardan öneri listesi -->
+                            <datalist id="hazir-fotolar">
+                                <option value="fotograflar/efes-slayt.webp"></option>
+                                <option value="fotograflar/gobekli-slayt.webp"></option>
+                                <option value="fotograflar/pamukkale.webp"></option>
+                                <option value="fotograflar/kapadokyavegoreme.webp"></option>
+                                <option value="fotograflar/salda-slayt.webp"></option>
+                                <option value="fotograflar/sumela-slayt.webp"></option>
+                                <option value="fotograflar/anadolu-slayt.webp"></option>
+                                <option value="fotograflar/topkapisarayi1.webp"></option>
+                            </datalist>
+                        </div>
+                        <div class="alan">
+                            <label for="ek_fotograflar">Ek Fotoğraflar (isteğe bağlı, virgülle ayırın)</label>
+                            <input id="ek_fotograflar" name="ek_fotograflar" type="text" placeholder="fotograflar/goreme.webp, fotograflar/goreme1.webp">
+                        </div>
+                    </div>
+
+                    <label class="onay-kutusu">
+                        <input id="unesco_mu" name="unesco_mu" type="checkbox">
+                        UNESCO Dünya Mirası Listesi'nde yer alıyor
+                    </label>
+
+                    <button id="kaydet-dugme" class="gonder-dugme" type="submit">Mekanı Kaydet</button>
+                </form>
+
+                <div id="durum" class="durum-mesaji" hidden></div>
+            </section>
+        </main>
+
+        <script src="js/mekan-ekle.js"></script>
     </body>
 </html>

@@ -5,10 +5,268 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Gezentiler | Mekan Detayı</title>
         <link rel="stylesheet" href="css/style.css">
+        <style>
+            .ust-secim {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                margin-bottom: 18px;
+            }
+            .ust-secim select {
+                padding: 10px 12px;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                font: inherit;
+                background: #fff;
+                min-width: 240px;
+            }
+            .rozetler {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin: 10px 0 18px;
+            }
+            .rozet {
+                padding: 4px 10px;
+                border-radius: 999px;
+                font-size: 0.85rem;
+                font-weight: 600;
+                background: #e2e8f0;
+                color: #1e293b;
+            }
+            .rozet.unesco {
+                background: #dbeafe;
+                color: #1d4ed8;
+            }
+            .galeri {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 12px;
+                margin: 16px 0;
+            }
+            .galeri img {
+                width: 100%;
+                height: 220px;
+                object-fit: cover;
+                border-radius: 10px;
+            }
+            .bilgi-izgara {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 12px;
+                margin: 18px 0;
+            }
+            .bilgi-kutusu {
+                padding: 12px 14px;
+                border-radius: 8px;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+            }
+            .bilgi-kutusu strong {
+                display: block;
+                font-size: 0.85rem;
+                color: #475569;
+                margin-bottom: 4px;
+            }
+            .islem-cubugu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-top: 20px;
+            }
+            .dugme {
+                padding: 10px 16px;
+                border: none;
+                border-radius: 8px;
+                font: inherit;
+                font-weight: 600;
+                cursor: pointer;
+            }
+            .dugme-birincil {
+                background: #1f2937;
+                color: #fff;
+            }
+            .dugme-ikincil {
+                background: #e2e8f0;
+                color: #1e293b;
+            }
+            .dugme-tehlike {
+                background: #dc2626;
+                color: #fff;
+            }
+            .dugme:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+            .mekan-formu {
+                display: grid;
+                gap: 14px;
+                margin-top: 16px;
+            }
+            .form-satir {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 14px;
+            }
+            .alan {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+            .alan label {
+                font-weight: 600;
+                font-size: 0.95rem;
+            }
+            .alan input,
+            .alan select,
+            .alan textarea {
+                padding: 10px 12px;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                font: inherit;
+                background: #fff;
+            }
+            .alan textarea {
+                resize: vertical;
+                min-height: 90px;
+            }
+            .onay-kutusu {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-weight: 600;
+            }
+            .durum-mesaji {
+                padding: 12px 14px;
+                border-radius: 8px;
+                margin-bottom: 14px;
+                font-weight: 500;
+            }
+            .durum-mesaji.basarili {
+                background: #dcfce7;
+                color: #166534;
+            }
+            .durum-mesaji.hata {
+                background: #fee2e2;
+                color: #991b1b;
+            }
+            .rota-listesi {
+                margin: 8px 0 0;
+                padding-left: 20px;
+            }
+        </style>
     </head>
     <body>
         <script src="js/bar.js"></script>
 
-        boss
+        <main class="icerik">
+            <section class="kart">
+                <div class="ust-secim">
+                    <label for="mekan-secici"><strong>İncelenecek Mekan:</strong></label>
+                    <select id="mekan-secici"></select>
+                </div>
+
+                <div id="durum" class="durum-mesaji" hidden></div>
+
+                <div id="detay-icerik" hidden>
+                    <h1 id="mekan-baslik"></h1>
+                    <div id="rozetler" class="rozetler"></div>
+                    <div id="galeri" class="galeri"></div>
+                    <div id="bilgi-izgara" class="bilgi-izgara"></div>
+                    <p id="detay-aciklama"></p>
+
+                    <div id="rotalar-bolumu" hidden>
+                        <h3>Bu Mekanın Yer Aldığı Gezi Rotaları</h3>
+                        <ul id="rotalar-listesi" class="rota-listesi"></ul>
+                    </div>
+
+                    <div class="islem-cubugu">
+                        <button id="duzenle-ac-dugme" class="dugme dugme-birincil" type="button">Bilgileri Düzenle</button>
+                        <button id="sil-dugme" class="dugme dugme-tehlike" type="button">Mekanı Sil</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="duzenle-kart" class="kart" hidden>
+                <h2>Mekan Bilgilerini Güncelle</h2>
+
+                <form id="duzenle-formu" class="mekan-formu">
+                    <div class="form-satir">
+                        <div class="alan">
+                            <label for="d-ad">Mekan Adı *</label>
+                            <input id="d-ad" type="text" required>
+                        </div>
+                        <div class="alan">
+                            <label for="d-sehir">Şehir *</label>
+                            <input id="d-sehir" type="text" required>
+                        </div>
+                    </div>
+
+                    <div class="form-satir">
+                        <div class="alan">
+                            <label for="d-bolge">Bölge</label>
+                            <select id="d-bolge">
+                                <option value="">Bölge seçin...</option>
+                                <option value="Akdeniz">Akdeniz</option>
+                                <option value="Doğu Anadolu">Doğu Anadolu</option>
+                                <option value="Ege">Ege</option>
+                                <option value="Güneydoğu Anadolu">Güneydoğu Anadolu</option>
+                                <option value="İç Anadolu">İç Anadolu</option>
+                                <option value="Karadeniz">Karadeniz</option>
+                                <option value="Marmara">Marmara</option>
+                            </select>
+                        </div>
+                        <div class="alan">
+                            <label for="d-kategori">Kategori *</label>
+                            <select id="d-kategori" required>
+                                <option value="antik">Antik Kentler</option>
+                                <option value="doga">Doğal Güzellikler</option>
+                                <option value="muze">Müzeler</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="alan">
+                        <label for="d-kisa_aciklama">Kısa Açıklama</label>
+                        <textarea id="d-kisa_aciklama"></textarea>
+                    </div>
+
+                    <div class="alan">
+                        <label for="d-detayli_aciklama">Detaylı Açıklama</label>
+                        <textarea id="d-detayli_aciklama"></textarea>
+                    </div>
+
+                    <div class="form-satir">
+                        <div class="alan">
+                            <label for="d-giris_ucreti">Giriş Ücreti</label>
+                            <input id="d-giris_ucreti" type="text">
+                        </div>
+                        <div class="alan">
+                            <label for="d-ziyaret_saatleri">Ziyaret Saatleri</label>
+                            <input id="d-ziyaret_saatleri" type="text">
+                        </div>
+                    </div>
+
+                    <div class="alan">
+                        <label for="d-resim_yolu">Ana Fotoğraf Yolu</label>
+                        <input id="d-resim_yolu" type="text">
+                    </div>
+
+                    <label class="onay-kutusu">
+                        <input id="d-unesco_mu" type="checkbox">
+                        UNESCO Dünya Mirası Listesi'nde yer alıyor
+                    </label>
+
+                    <div class="islem-cubugu">
+                        <button id="guncelle-dugme" class="dugme dugme-birincil" type="submit">Değişiklikleri Kaydet</button>
+                        <button id="duzenle-iptal" class="dugme dugme-ikincil" type="button">Vazgeç</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <script src="js/mekan-detay.js"></script>
     </body>
 </html>

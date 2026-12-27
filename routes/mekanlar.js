@@ -103,4 +103,16 @@ router.post('/', (req, res) => {
   }
 });
 
+router.delete('/:id', (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ hata: 'Geçersiz mekan ID.' });
+  }
+  const sonuc = db.prepare('DELETE FROM mekanlar WHERE id = ?').run(id);
+  if (sonuc.changes === 0) {
+    return res.status(404).json({ hata: 'Silinecek mekan bulunamadı.' });
+  }
+  res.json({ mesaj: 'Mekan silindi.', id });
+});
+
 module.exports = router;
