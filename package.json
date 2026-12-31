@@ -17,7 +17,8 @@
     "http-proxy-middleware": "^3.0.11"
   },
   "allowScripts": {
-    "sqlite3@6.0.1": true
+    "sqlite3@6.0.1": true,
+    "better-sqlite3@13.2.0": true
   },
   "repository": {
     "type": "git",
