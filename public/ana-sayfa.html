@@ -1,5 +1,22 @@
 <!DOCTYPE html>
 <html lang="tr">
+      <style>
+    html, body {
+      background: transparent !important;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("fotograflar/ana-ekran-arkaplan.jpg") center / cover no-repeat;
+      filter: blur(12px);
+      transform: scale(1.08);
+      z-index: -1;
+      pointer-events: none;
+    }
+  </style>
+
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
