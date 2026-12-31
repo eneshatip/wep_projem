@@ -233,5 +233,48 @@ html { scroll-behavior: smooth; }
         .mekan:nth-child(odd) .resimler { --yon: 50px; }
     }
 }
+
+/* Üst mavi bar yatay menü düzeni */
+.ust-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  height: auto;
+  min-height: 60px;
+  padding: 10px 20px;
+}
+
+.ust-menu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ust-menu a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.ust-menu a:hover,
+.ust-menu a.aktif {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+.ust-bar #arama-formu {
+  flex: 0 1 240px;
+  min-width: 180px;
+  margin: 0;
+}
+
+
 @keyframes belir { from { opacity: 0; } }
 @keyframes kayarak-gel { from { opacity: 0; translate: var(--yon, 0) 40px; } }
